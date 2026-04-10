@@ -1,0 +1,33 @@
+[package]
+name = "llkv-test-utils"
+description = "Test utilities for LLKV toolkit."
+authors.workspace = true
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+keywords = ["testing", "utilities", "development"]
+categories = ["development-tools::testing"]
+readme = "README.md"
+
+[package.metadata.cargo-udeps.ignore]
+# List dependency names to ignore for this package
+normal = []
+development = ["llkv-test-utils"]
+build = []
+
+[features]
+# When enabled, tracing will be auto-initialized at test-binary startup via ctor.
+auto-init = ["ctor"]
+
+[dependencies]
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true, features = ["env-filter"] }
+
+[dependencies.ctor]
+optional = true
+version = "0.6.1"
+
+[lints]
+workspace = true

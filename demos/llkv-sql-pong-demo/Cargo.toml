@@ -1,0 +1,31 @@
+[package]
+name = "llkv-sql-pong-demo"
+description = "Watch a terminal play pong against itself using the LLKV SQL engine in a game loop. Mainly for perf evaluation."
+authors.workspace = true
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+keywords = ["database", "sql", "arrow", "demo", "benchmark"]
+categories = ["database-implementations", "development-tools"]
+readme = "README.md"
+
+[package.metadata.cargo-udeps.ignore]
+# List dependency names to ignore for this package
+normal = []
+development = ["llkv-test-utils"]
+build = []
+
+[dependencies]
+arrow.workspace = true
+crossterm.workspace = true
+indoc.workspace = true
+llkv-result.workspace = true
+llkv-sql.workspace = true
+llkv-storage.workspace = true
+rustc-hash.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
